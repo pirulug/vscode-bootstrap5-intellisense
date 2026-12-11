@@ -1,5 +1,19 @@
 # Change Log
 
+## [0.2.0] - 2026-12-11
+### Added
+- **Modular Architecture**: Refactored the extension into dedicated modules under `src/config`, `src/data`, `src/providers`, and `src/utils`.
+- **Extension Settings**: Added VS Code configuration options for enabling/disabling IntelliSense, hover behavior, duplicate class filtering, custom classes, and additional languages.
+- **Expanded Language Support**: Added out-of-the-box support for Vue, Svelte, Blade, Twig, EJS, Handlebars, and Astro.
+- **Template Literals, Escaped Strings & Class Helpers**: Added support for multi-line attributes, PHP escaped quotes (`\"`), JSX template literals, and `clsx` / `classNames` / `cn` helpers.
+- **Bootstrap 5.3 Colors & Direct Docs Links**: Added subtle/emphasis color tokens and direct section links to Bootstrap 5.3 documentation.
+
+### Improved
+- **Completion Performance**: Pre-built and cached completion items instead of recreating all items on every keystroke.
+- **Duplicate Filtering**: Automatically hides classes already used in the active `class` attribute.
+- **Context-Aware Hover**: Prevents false-positive hover tooltips outside `class` / `className` attributes by default.
+- **Repository Metadata**: Updated repository, homepage, and issue links to `https://github.com/pirulug/vscode-bootstrap5-intellisense`.
+
 ## [0.1.0] - 2026-04-06
 ### Added
 - **Full JavaScript & TypeScript Support**: IntelliSense now works in `.js` and `.ts` files.

@@ -1,20 +1,20 @@
 {
   "name": "intellisense-bootstrap-5-by-pirulug",
   "displayName": "IntelliSense Bootstrap 5 by Pirulug",
-  "description": "Bootstrap 5 IntelliSense for Visual Studio Code. Provides fast and accurate CSS class autocompletion for HTML and PHP, including HTML embedded in PHP strings.",
+  "description": "Bootstrap 5 IntelliSense for Visual Studio Code. Provides fast and accurate CSS class autocompletion, color previews, and hover documentation for HTML, PHP, JavaScript, TypeScript, React, Vue, Svelte, and more.",
   "publisher": "pirulug",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
-  "homepage": "https://github.com/pirulug/bootstrap5-intellisense#readme",
+  "homepage": "https://github.com/pirulug/vscode-bootstrap5-intellisense#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pirulug/bootstrap5-intellisense.git"
+    "url": "https://github.com/pirulug/vscode-bootstrap5-intellisense.git"
   },
   "bugs": {
-    "url": "https://github.com/pirulug/bootstrap5-intellisense/issues"
+    "url": "https://github.com/pirulug/vscode-bootstrap5-intellisense/issues"
   },
   "engines": {
-    "vscode": "^1.107.0"
+    "vscode": "^1.108.1"
   },
   "categories": [
     "Programming Languages",
@@ -27,6 +27,9 @@
     "css",
     "html",
     "php",
+    "react",
+    "vue",
+    "svelte",
     "intellisense",
     "autocomplete",
     "web",
@@ -40,35 +43,58 @@
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onLanguage:typescriptreact",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:blade",
+    "onLanguage:twig",
+    "onLanguage:ejs",
+    "onLanguage:handlebars",
+    "onLanguage:astro"
   ],
   "main": "./dist/extension.js",
   "contributes": {
-    "languages": [
-      {
-        "id": "html",
-        "extensions": [
-          ".html",
-          ".htm"
-        ]
-      },
-      {
-        "id": "php",
-        "extensions": [
-          ".php"
-        ]
-      },
-      {
-        "id": "javascriptreact",
-        "aliases": ["React JavaScript"],
-        "extensions": [".jsx"]
-      },
-      {
-        "id": "typescriptreact",
-        "aliases": ["React TypeScript"],
-        "extensions": [".tsx"]
+    "configuration": {
+      "title": "Bootstrap 5 IntelliSense",
+      "properties": {
+        "bootstrap5Intellisense.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Bootstrap 5 IntelliSense."
+        },
+        "bootstrap5Intellisense.enableHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable hover documentation and color previews for Bootstrap 5 classes."
+        },
+        "bootstrap5Intellisense.hoverOnlyInClassAttribute": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only display hover documentation when the cursor is inside a class, className, or class helper expression."
+        },
+        "bootstrap5Intellisense.filterDuplicateClasses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide Bootstrap classes that are already present in the current class attribute."
+        },
+        "bootstrap5Intellisense.customClasses": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Additional custom CSS classes to include in autocompletion and hover."
+        },
+        "bootstrap5Intellisense.additionalLanguages": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Additional VS Code language IDs where Bootstrap 5 IntelliSense should be active."
+        }
       }
-    ],
+    },
     "configurationDefaults": {
       "[html]": {
         "editor.quickSuggestions": {
@@ -110,7 +136,8 @@
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
-    "lint": "eslint src --ext ts",
+    "lint": "eslint src",
+    "test:unit": "mocha --ui tdd out/test/extension.test.js",
     "test": "vscode-test"
   },
   "devDependencies": {
